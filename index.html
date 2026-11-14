@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Checker GUI</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: #fff; padding: 20px; text-align: center; }
+        .card { background: #1e1e1e; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        input, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
+        input { background: #2a2a2a; color: #fff; }
+        button { background: #0088cc; color: #fff; font-weight: bold; cursor: pointer; }
+        button:active { background: #006699; }
+    </style>
+</head>
+<body>
+    <h2>🚀 Steam Checker Web App</h2>
+    
+    <div class="card">
+        <h3>Configuration Panel</h3>
+        <input type="text" id="combos" placeholder="Paste Combos (email:password)..." />
+        <input type="text" id="proxies" placeholder="Paste Proxies (optional)..." />
+        <input type="number" id="threads" placeholder="Threads (e.g. 5)" value="5" />
+        <button onclick="startChecker()">Launch Checker Task</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Expands the Mini App window to full height
+
+        function startChecker() {
+            let combos = document.getElementById('combos').value;
+            let proxies = document.getElementById('proxies').value;
+            let threads = document.getElementById('threads').value;
+
+            // Send data back to your Python Telegram bot via WebApp data passing or fetch
+            tg.sendData(JSON.stringify({ combos, proxies, threads }));
+            tg.close(); // Closes the overlay window
+        }
+    </script>
+</body>
+</html>
