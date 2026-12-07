@@ -1,6 +1,6 @@
 {
-  "status": "active",
-  "message": "BOULIZ FN COOKIE CHECKER ACTIVE",
+  "status": "disabled",
+  "message": "LMAO",
   "valid_keys": {
     "BOULIZTRIAL": {"duration": 1500},
     "BOULIZ-3DAYS-OKA5T-OL34F": {"duration": 259200,"max_uses": 1},
