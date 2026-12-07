@@ -1,0 +1,13 @@
+{
+  "status": "active",
+  "message": "Welcome to Bouliz Cloud",
+  "valid_keys": {
+    "BOULIZTRIAL": {
+      "duration": 1500
+    },
+    "LICENSE-3DAYS-BANUW-BLZAS": {
+      "duration": 259200,
+      "max_uses": 1
+    }
+  }
+}
